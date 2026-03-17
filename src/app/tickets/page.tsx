@@ -236,7 +236,12 @@ export default function TicketsPage() {
   }, []);
 
   useEffect(() => {
-    fetchTickets();
+    let ignore = false;
+    const doFetch = async () => {
+      if (!ignore) await fetchTickets();
+    };
+    doFetch();
+    return () => { ignore = true; };
   }, [fetchTickets]);
 
   const ticketsByStatus = (status: TicketStatus) =>

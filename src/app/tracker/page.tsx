@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Plus, Search, Filter, Edit2, Trash2, X } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Plus, Search, Filter, Edit2, Trash2 } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -70,16 +70,21 @@ export default function TrackerPage() {
   const [editing, setEditing] = useState<Partial<Dashboard>>(emptyDashboard);
   const [contentInput, setContentInput] = useState("");
 
-  const fetchDashboards = async () => {
+  const fetchDashboards = useCallback(async () => {
     const res = await fetch("/api/dashboards");
     const data = await res.json();
     setDashboards(data);
     setLoading(false);
-  };
+  }, []);
 
   useEffect(() => {
-    fetchDashboards();
-  }, []);
+    let ignore = false;
+    const doFetch = async () => {
+      if (!ignore) await fetchDashboards();
+    };
+    doFetch();
+    return () => { ignore = true; };
+  }, [fetchDashboards]);
 
   const filtered = useMemo(() => {
     return dashboards.filter((d) => {

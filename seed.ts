@@ -31,7 +31,20 @@ async function seed() {
 
     console.log("Seeding Tickets...");
     // Map date_created to created_at
-    const modifiedTickets = seedData.tickets.map((t: any) => ({
+    interface SeedTicket {
+      id: string;
+      title: string;
+      description: string;
+      requested_by: string;
+      assigned_to: string;
+      priority: string;
+      status: string;
+      related_dashboard: string;
+      order_index: number;
+      date_created: string;
+      updated_at: string;
+    }
+    const modifiedTickets = (seedData.tickets as SeedTicket[]).map((t) => ({
       ...t,
       created_at: t.date_created || new Date().toISOString().split("T")[0],
       updated_at: t.updated_at || new Date().toISOString().split("T")[0],

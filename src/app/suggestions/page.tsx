@@ -54,10 +54,23 @@ export default function SuggestionsPage() {
   }, []);
 
   useEffect(() => {
-    fetchSuggestions();
+    let ignore = false;
+    
+    const doFetch = async () => {
+      await fetchSuggestions();
+    };
+
+    if (!ignore) doFetch();
+    
     // Poll every 15s
-    const interval = setInterval(fetchSuggestions, 15000);
-    return () => clearInterval(interval);
+    const interval = setInterval(() => {
+      if (!ignore) fetchSuggestions();
+    }, 15000);
+    
+    return () => { 
+      ignore = true;
+      clearInterval(interval); 
+    };
   }, [fetchSuggestions]);
 
   const handleSubmit = async (e: React.FormEvent) => {
