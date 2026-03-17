@@ -1,0 +1,135 @@
+{
+  "dashboards": [
+    {
+      "id": "dash-001",
+      "client_name": "Shalom",
+      "contents": ["Patient Service (Operations)", "Patient Results / APE"],
+      "status": "Completed",
+      "date_created": "2025-12-01",
+      "date_completed": "2026-02-19",
+      "notes": "Migrated from legacy reports."
+    },
+    {
+      "id": "dash-002",
+      "client_name": "Maxicare",
+      "contents": ["Summary", "Daily"],
+      "status": "Completed",
+      "date_created": "2025-11-15",
+      "date_completed": "2026-01-30",
+      "notes": ""
+    },
+    {
+      "id": "dash-003",
+      "client_name": "NHS",
+      "contents": ["Finance", "Patient Census", "Doctors Analytics"],
+      "status": "Completed",
+      "date_created": "2025-10-10",
+      "date_completed": "2026-01-15",
+      "notes": "Includes drill-down filters."
+    },
+    {
+      "id": "dash-004",
+      "client_name": "Ardi",
+      "contents": ["Operations", "Sales", "Marketing", "MoM Analytics", "LTV"],
+      "status": "Completed",
+      "date_created": "2025-09-20",
+      "date_completed": "2026-03-01",
+      "notes": "5-page comprehensive suite."
+    },
+    {
+      "id": "dash-005",
+      "client_name": "UpCare",
+      "contents": ["Executive Overview", "Partner Performance", "Clinic Performance", "Physician and Referral Analysis"],
+      "status": "Maintenance",
+      "date_created": "2025-08-05",
+      "date_completed": "2026-02-01",
+      "notes": "Scheduled monthly refresh cycle."
+    },
+    {
+      "id": "dash-006",
+      "client_name": "Standard",
+      "contents": ["Patient Services"],
+      "status": "Near Completion",
+      "date_created": "2026-01-10",
+      "date_completed": null,
+      "notes": "Final QA pass pending."
+    },
+    {
+      "id": "dash-007",
+      "client_name": "PUDC",
+      "contents": ["Data TBD"],
+      "status": "To Be Started",
+      "date_created": "2026-03-01",
+      "date_completed": null,
+      "notes": "Awaiting data requirements from client."
+    }
+  ],
+  "tickets": [
+    {
+      "id": "TKT-001",
+      "title": "Add referral source chart to UpCare",
+      "description": "Client requests a new bar chart showing referral sources by quarter on the Partner Performance page.",
+      "requested_by": "Dr. Santos",
+      "assigned_to": "Miguel",
+      "priority": "High",
+      "status": "In Progress",
+      "related_dashboard": "dash-005",
+      "order_index": 0,
+      "date_created": "2026-03-10",
+      "updated_at": "2026-03-15"
+    },
+    {
+      "id": "TKT-002",
+      "title": "Fix date filter on NHS Finance page",
+      "description": "The date range selector resets to default after applying a filter. Needs investigation.",
+      "requested_by": "Anna",
+      "assigned_to": "Jet",
+      "priority": "Urgent",
+      "status": "Open",
+      "related_dashboard": "dash-003",
+      "order_index": 0,
+      "date_created": "2026-03-12",
+      "updated_at": "2026-03-12"
+    },
+    {
+      "id": "TKT-003",
+      "title": "Create Standard Patient Services layout",
+      "description": "Design and implement the initial Looker Studio layout for Standard's Patient Services dashboard.",
+      "requested_by": "Gervi",
+      "assigned_to": "Miguel",
+      "priority": "Medium",
+      "status": "Review",
+      "related_dashboard": "dash-006",
+      "order_index": 0,
+      "date_created": "2026-03-05",
+      "updated_at": "2026-03-14"
+    },
+    {
+      "id": "TKT-004",
+      "title": "Monthly data refresh for Ardi dashboards",
+      "description": "Run the scheduled data pipeline refresh and verify all 5 pages of the Ardi dashboard suite.",
+      "requested_by": "System",
+      "assigned_to": "Jet",
+      "priority": "Low",
+      "status": "Completed",
+      "related_dashboard": "dash-004",
+      "order_index": 0,
+      "date_created": "2026-03-01",
+      "updated_at": "2026-03-03"
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "sug-001",
+      "author": "Miguel",
+      "message": "We should create a shared template library for common Looker Studio chart types to speed up new dashboard creation.",
+      "created_at": "2026-03-14T09:30:00Z"
+    },
+    {
+      "id": "sug-002",
+      "author": "Jet",
+      "message": "Can we add a Slack integration so ticket updates are automatically posted to the #data-team channel?",
+      "created_at": "2026-03-15T14:15:00Z"
+    }
+  ]
+}
